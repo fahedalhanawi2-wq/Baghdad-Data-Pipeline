@@ -8,18 +8,25 @@ on:
 permissions:
   contents: write         # CRITICAL: Allows the robot to save data back to the repo
 
+# Never let two runs write the CSV at the same time
+concurrency:
+  group: weather-etl
+  cancel-in-progress: false
+
 jobs:
   run-pipeline:
     runs-on: ubuntu-latest
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
 
+    # Python 3.9 is end-of-life and has no build for the Ubuntu 26.04 runners,
+    # which is why every run failed at this step from 18 Nov 2026.
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v6
       with:
-        python-version: '3.9'
+        python-version: '3.12'
 
     - name: Install libraries
       run: |
@@ -34,4 +41,5 @@ jobs:
         git config --global user.email "action@github.com"
         git add baghdad_weather.csv
         git commit -m "Auto-update weather data" || exit 0
+        git pull --rebase
         git push
