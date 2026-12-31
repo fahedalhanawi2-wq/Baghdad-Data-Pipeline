@@ -2852,3 +2852,4 @@ time,interval,temperature,windspeed,winddirection,is_day,weathercode,latitude,lo
 2026-11-18T23:45,900,18.8,4.7,32,0,2,33.3152,44.3661,Asia/Baghdad
 2026-12-31T07:45,900,9.0,4.6,225,1,0,33.3152,44.3661,Asia/Baghdad
 2026-12-31T16:00,900,15.5,7.2,267,1,0,33.3152,44.3661,Asia/Baghdad
+2026-12-31T23:30,900,9.1,1.5,256,0,0,33.3152,44.3661,Asia/Baghdad
