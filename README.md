@@ -21,12 +21,12 @@ flowchart LR
 | **Extract** | `extract.py` | Requests the current conditions for central Baghdad (33.3152 N, 44.3661 E) from Open-Meteo. |
 | **Transform** | `extract.py` | Turns the JSON into a one-row pandas DataFrame and adds latitude, longitude and timezone so every row says where it came from. |
 | **Load** | `extract.py` | Appends the row to `baghdad_weather.csv`, skipping it if that timestamp is already saved. |
-| **Schedule** | `.github/workflows/weather_robot.yml` | Runs the script at minute 0 of every hour and commits the updated CSV back to the repo. |
+| **Schedule** | `.github/workflows/weather_robot.yml` | Runs the script at minute 17 of every hour and commits the updated CSV back to the repo. |
 | **Visualise** | `visualize.py` | Groups the readings by day (min, mean, max) and draws the chart above with a 7-day average. |
 
 ## The data so far
 
-2,850 readings from 5 March to 18 November 2026 (259 days with data).
+2,850 readings from 5 March to 18 November 2026 (259 days with data). Collection stopped there and started again on 31 December (see the lessons below).
 
 | Month (2026) | Readings | Average °C | Highest °C | Lowest °C |
 |---|---:|---:|---:|---:|
@@ -69,8 +69,8 @@ To run the robot on demand, open **Actions → Hourly Weather ETL → Run workfl
 
 ## Lessons from eight months of running it
 
-- **Scheduled GitHub Actions are best-effort.** "Every hour" turned into a median gap of 1.75 hours, with 97 gaps longer than 6 hours (the longest was 28 hours) and fewer runs per month from September on. For exact hourly data you would need a server or a paid scheduler; for a free pipeline, the gaps are the trade-off.
-- **Pinned versions expire.** On 18 November 2026 GitHub moved `ubuntu-latest` to Ubuntu 26.04, which has no build of Python 3.9, so every run failed at "Set up Python" and nothing was saved from 18 to 29 November. The workflow now uses Python 3.12 and current versions of the checkout and setup-python actions.
+- **Scheduled GitHub Actions are best-effort.** "Every hour" turned into a median gap of 1.75 hours, with 97 gaps longer than 6 hours (the longest was 28 hours) and fewer runs per month from September on. For exact hourly data you would need a server or a paid scheduler; for a free pipeline, the gaps are the trade-off. The job now runs at minute 17, away from the start of the hour when GitHub is busiest.
+- **Pinned versions expire.** On 18 November 2026 GitHub moved `ubuntu-latest` to Ubuntu 26.04, which has no build of Python 3.9, so every run failed at "Set up Python" and nothing was saved from 19 November to 30 December. The workflow now uses Python 3.13 and current versions of the checkout and setup-python actions.
 - **Snapshots can repeat.** Two runs inside the same 15-minute window get the same reading; the loader now checks the timestamp before appending.
 
 ## Ideas for next steps
